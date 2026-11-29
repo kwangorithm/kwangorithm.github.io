@@ -1,0 +1,72 @@
+/* Minimal, task-first personal research dashboard */
+:root{--bg:#fff;--surface:#fff;--surface-muted:#f7f7f7;--surface-soft:#fafafa;--text:#171717;--muted:#555;--subtle:#777;--line:#e5e5e5;--line-strong:#ccc;--accent:#111;--accent-strong:#111;--accent-soft:#f2f2f2;--success:#333;--success-soft:#f2f2f2;--warm:#333;--warm-soft:#f2f2f2;--purple:#333;--shadow:none;--shadow-soft:none;--radius-lg:4px;--radius-md:4px;--radius-sm:3px;--transition:none}
+*{box-shadow:none!important;text-shadow:none!important}
+html{scroll-behavior:smooth}
+body,.site-bg{background:#fff!important;color:#171717}
+.site-bg,.site-bg:after{display:none!important}
+.container,.nav-container{width:min(900px,calc(100% - 36px))}
+.navbar{position:static;background:#fff;backdrop-filter:none;border-bottom:1px solid var(--line)}
+.nav-container{min-height:52px}
+.nav-logo{font-size:1rem;letter-spacing:0}
+.nav-logo:before,.eyebrow:before,.section-kicker:before,.panel-label:before{display:none!important}
+.nav-menu,.nav-toggle{display:none!important}
+.language-switch,.language-button,.button,.hero-pill,.tag,.status-pill,.status-badge,.phase-tag,.detail-toggle,.note-meta span{border-radius:3px!important}
+.language-switch{margin-left:auto;padding:2px}
+.language-button{min-height:29px;padding:0 9px}
+.language-button.is-active{background:#eee;color:#111}
+.hero{padding:30px 0 14px}
+.hero-copy{max-width:900px}
+.eyebrow,.section-kicker,.panel-label{font-size:.72rem;letter-spacing:.04em;color:#666}
+h1{margin-top:7px;font-size:clamp(1.8rem,4vw,2.4rem);letter-spacing:-.03em}
+.hero-title{margin-top:6px;color:#333;font-size:1.08rem;letter-spacing:0}
+.hero-summary{margin-top:8px;font-size:.94rem;color:#444}
+.hero-highlights{margin-top:10px;gap:6px}
+.hero-pill{min-height:25px;padding:2px 8px;border:1px solid #ddd!important;background:#fff!important;color:#333!important;font-size:.75rem;font-weight:500}
+.hero-actions{margin-top:12px;gap:7px}
+.button{min-height:33px;padding:0 11px;font-size:.82rem;font-weight:600}
+.button-primary{background:#111;color:#fff}
+.button-secondary{border:1px solid #ddd;background:#fff;color:#222}
+#selectedWorkLink{display:none!important}
+.section{padding:17px 0}
+.section-header{margin-bottom:12px}
+.section-header h2,.contact-shell h2{margin-top:3px;font-size:1.35rem;letter-spacing:-.02em}
+.section-lead{margin-top:5px;font-size:.86rem;color:#555}
+.career-signal,.north-star-card,.routine-card,.phase-card,.focus-card,.project-dossier,.timeline-entry,.research-entry,.publication-entry,.stack-card,.contact-shell,.metric-card,.profile-note,.section-surface .container{background:#fff!important;border:1px solid var(--line)!important;border-radius:4px!important;box-shadow:none!important}
+.career-signal{padding:12px;gap:10px;margin-bottom:12px}
+.panel-topline{align-items:center}
+.metrics-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.metric-card{padding:9px}
+.metric-value{font-size:1rem;color:#111}
+.metric-label{margin-top:3px;font-size:.73rem}
+.profile-note{padding:9px;font-size:.8rem;color:#555}
+.note-meta{margin-top:6px;gap:6px;font-size:.72rem;color:#555}
+.note-meta span{padding:2px 6px;border:1px solid #ddd;background:#fff}
+.north-star-grid,#roadmapPhases,.roadmap-split>div:nth-child(2){display:none!important}
+.subsection-head{margin:15px 0 8px}
+.subsection-head h3{font-size:1rem;font-weight:700}
+.subsection-head p{margin-top:2px;font-size:.78rem;color:#666}
+.routine-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.routine-card{padding:11px}
+.routine-card-head{margin-bottom:7px}
+.routine-card-head h4{font-size:.86rem}
+.routine-count{font-size:.72rem;color:#666}
+.routine-groups,.routine-list{gap:5px}
+.routine-group{padding:7px 0;border-top:1px solid #eee}
+.routine-group-title{margin-bottom:3px;font-size:.73rem;color:#555;font-weight:600}
+.routine-item,.routine-list-item{padding:3px 0;font-size:.8rem}
+.routine-item input,.routine-list-item input{accent-color:#111}
+.roadmap-split{display:block;margin-top:4px}
+.priority-list{gap:5px}
+.priority-item{padding:8px 10px;border:1px solid #eee;border-radius:3px;background:#fff}
+.priority-item-title{font-size:.82rem}
+.priority-item-status{font-size:.7rem;color:#666}
+.priority-item:hover,.routine-item:hover,.routine-list-item:hover{background:#fafafa}
+#overview,#projects,#research,#timeline,#publications,#contact{display:none!important}
+.reveal{opacity:1!important;transform:none!important}
+.project-dossier:hover,.timeline-entry:hover,.research-entry:hover,.publication-entry:hover,.focus-card:hover,.stack-card:hover,.phase-card:hover{transform:none!important;box-shadow:none!important}
+.footer{border-top:1px solid #eee;background:#fff}
+.footer-content{min-height:52px;padding:10px 0}
+.footer-brand{font-size:.9rem}
+.footer-copy,.footer-year{font-size:.72rem}
+.footer-links{gap:9px;font-size:.76rem}
+@media(max-width:700px){.metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.routine-grid{grid-template-columns:1fr}.section{padding:13px 0}.nav-container{min-height:46px}.hero{padding-top:22px}}

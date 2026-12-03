@@ -840,6 +840,69 @@ h1 {
     border: 1px solid var(--line);
 }
 
+.status-blocked {
+    background: var(--warm-soft);
+    color: var(--warm);
+}
+
+.status-review {
+    background: var(--accent-soft);
+    color: var(--text);
+    border: 1px solid var(--line-strong);
+}
+
+.thread-list {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.thread-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+}
+
+.thread-main {
+    min-width: 0;
+}
+
+.thread-title {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--text);
+}
+
+.thread-summary {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 0.84rem;
+}
+
+.thread-meta {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.thread-time {
+    color: var(--subtle);
+    font-size: 0.74rem;
+}
+
+.thread-empty {
+    color: var(--subtle);
+    font-size: 0.86rem;
+    padding: 12px 0;
+}
+
 .progress-bar {
     flex: 1;
     height: 5px;
@@ -1160,6 +1223,15 @@ h1 {
 
     .priority-item {
         flex-wrap: wrap;
+    }
+
+    .thread-item {
+        flex-direction: column;
+    }
+
+    .thread-meta {
+        flex-direction: row;
+        align-items: center;
     }
 
     .entry-tags {

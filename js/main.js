@@ -2,6 +2,7 @@ const sourceProfile = window.PORTFOLIO_PROFILE;
 const languageStore = sourceProfile?.languages ?? { ko: sourceProfile };
 let currentLanguage = sourceProfile?.defaultLanguage ?? "ko";
 let profile = languageStore[currentLanguage] ?? Object.values(languageStore)[0];
+const PAGE = document.body.dataset.page ?? "dashboard";
 
 function setText(id, value) {
     const element = document.getElementById(id);
@@ -36,7 +37,8 @@ function renderList(items = []) {
 
 function renderNavigation() {
     const navMenu = document.getElementById("navMenu");
-    navMenu.innerHTML = profile.ui.nav
+    const navItems = (PAGE === "career" ? profile.ui.navCareer : profile.ui.navDashboard) ?? [];
+    navMenu.innerHTML = navItems
         .map((item) => `<a class="nav-link" href="${escapeHtml(item.href)}">${escapeHtml(item.label)}</a>`)
         .join("");
 }
@@ -73,7 +75,6 @@ function renderHero() {
 
     setText("heroGithub", profile.ui.actions.github);
     setText("heroLinkedin", profile.ui.actions.linkedin);
-    setText("selectedWorkLink", profile.ui.actions.selectedWork);
 
     setLink("heroGithub", site.github);
     setLink("heroLinkedin", site.linkedin);
@@ -82,25 +83,32 @@ function renderHero() {
     setLink("footerEmail", `mailto:${site.email}`);
 
     const heroHighlights = document.getElementById("heroHighlights");
-    heroHighlights.innerHTML = profile.highlights
-        .map((item) => `<span class="hero-pill">${escapeHtml(item)}</span>`)
-        .join("");
+    if (heroHighlights) {
+        heroHighlights.innerHTML = profile.highlights
+            .map((item) => `<span class="hero-pill">${escapeHtml(item)}</span>`)
+            .join("");
+    }
 
     const metricsGrid = document.getElementById("metricsGrid");
-    metricsGrid.innerHTML = profile.metrics
-        .map(
-            (item) => `
-                <article class="metric-card">
-                    <span class="metric-value">${escapeHtml(item.value)}</span>
-                    <span class="metric-label">${escapeHtml(item.label)}</span>
-                </article>
-            `
-        )
-        .join("");
+    if (metricsGrid) {
+        metricsGrid.innerHTML = profile.metrics
+            .map(
+                (item) => `
+                    <article class="metric-card">
+                        <span class="metric-value">${escapeHtml(item.value)}</span>
+                        <span class="metric-label">${escapeHtml(item.label)}</span>
+                    </article>
+                `
+            )
+            .join("");
+    }
 }
 
 function renderFocusAreas() {
     const focusGrid = document.getElementById("focusGrid");
+    if (!focusGrid) {
+        return;
+    }
     focusGrid.innerHTML = profile.focusAreas
         .map(
             (item) => `
@@ -129,6 +137,9 @@ function renderPhaseTag(phaseId) {
 
 function renderProjects() {
     const projectsGrid = document.getElementById("projectsGrid");
+    if (!projectsGrid) {
+        return;
+    }
     projectsGrid.innerHTML = profile.projects
         .map(
             (item, index) => `
@@ -167,6 +178,9 @@ function renderProjects() {
 
 function renderResearch() {
     const researchGrid = document.getElementById("researchGrid");
+    if (!researchGrid) {
+        return;
+    }
     researchGrid.innerHTML = profile.research
         .map(
             (item) => `
@@ -184,6 +198,9 @@ function renderResearch() {
 
 function renderExperience() {
     const experienceGrid = document.getElementById("experienceGrid");
+    if (!experienceGrid) {
+        return;
+    }
     experienceGrid.innerHTML = profile.experience
         .map(
             (item, index) => `
@@ -212,6 +229,9 @@ function renderExperience() {
 
 function renderEducation() {
     const educationGrid = document.getElementById("educationGrid");
+    if (!educationGrid) {
+        return;
+    }
     educationGrid.innerHTML = profile.education
         .map(
             (item) => `
@@ -227,6 +247,9 @@ function renderEducation() {
 
 function renderAwards() {
     const awardsGrid = document.getElementById("awardsGrid");
+    if (!awardsGrid) {
+        return;
+    }
     awardsGrid.innerHTML = profile.awards
         .map(
             (item) => `
@@ -243,6 +266,9 @@ function renderAwards() {
 
 function renderPublications() {
     const publicationsGrid = document.getElementById("publicationsGrid");
+    if (!publicationsGrid) {
+        return;
+    }
     publicationsGrid.innerHTML = profile.publications
         .map(
             (item) => `
@@ -283,7 +309,8 @@ function renderRoadmap() {
     setText("roadmapNorthStar", roadmap.northStar);
 
     const phasesList = document.getElementById("roadmapPhases");
-    phasesList.innerHTML = roadmap.phases
+    if (phasesList) {
+        phasesList.innerHTML = roadmap.phases
         .map(
             (phase, index) => `
                 <details class="phase-card reveal is-visible" ${phase.status === "in-progress" || index === 0 ? "open" : ""}>
@@ -317,9 +344,11 @@ function renderRoadmap() {
             `
         )
         .join("");
+    }
 
     const prioritiesList = document.getElementById("roadmapPriorities");
-    prioritiesList.innerHTML = roadmap.priorities2026
+    if (prioritiesList) {
+        prioritiesList.innerHTML = roadmap.priorities2026
         .map(
             (item) => `
                 <li class="priority-item priority-${escapeHtml(item.status)}">
@@ -330,11 +359,14 @@ function renderRoadmap() {
             `
         )
         .join("");
+    }
 
     const stopList = document.getElementById("roadmapStopList");
-    stopList.innerHTML = `<ul class="stop-list">${roadmap.stopList
-        .map((item) => `<li>${escapeHtml(item)}</li>`)
-        .join("")}</ul>`;
+    if (stopList) {
+        stopList.innerHTML = `<ul class="stop-list">${roadmap.stopList
+            .map((item) => `<li>${escapeHtml(item)}</li>`)
+            .join("")}</ul>`;
+    }
 }
 
 const ROUTINE_STORAGE_KEY = "kwangorithm.routineChecklist.v1";
@@ -401,9 +433,13 @@ function renderRoutines() {
         return;
     }
 
+    const dailyContainer = document.getElementById("routineDaily");
+    if (!dailyContainer) {
+        return;
+    }
+
     const state = loadRoutineState();
 
-    const dailyContainer = document.getElementById("routineDaily");
     dailyContainer.innerHTML = Object.entries(routines.daily)
         .map(
             ([groupKey, items]) => `
@@ -429,6 +465,9 @@ function renderRoutines() {
 
 function setupRoutines() {
     const dashboard = document.getElementById("dashboard");
+    if (!dashboard) {
+        return;
+    }
     dashboard.addEventListener("change", (event) => {
         const checkbox = event.target.closest("input[data-routine-id]");
         if (!checkbox) {
@@ -450,8 +489,84 @@ function setupRoutines() {
     });
 }
 
+const THREAD_STATUS_LABEL = {
+    blocked: { ko: "막힘", en: "Blocked" },
+    review_ready: { ko: "검토 대기", en: "Review Ready" },
+    working: { ko: "진행 중", en: "Working" },
+    idle: { ko: "대기", en: "Idle" },
+    completed: { ko: "완료", en: "Completed" },
+    failed: { ko: "실패", en: "Failed" }
+};
+
+const THREAD_STATUS_BADGE_CLASS = {
+    blocked: "status-blocked",
+    review_ready: "status-review",
+    working: "status-in-progress",
+    idle: "status-todo",
+    completed: "status-done",
+    failed: "status-blocked"
+};
+
+function threadStatusLabel(status) {
+    return THREAD_STATUS_LABEL[status]?.[currentLanguage] ?? status;
+}
+
+function relativeTime(isoDate) {
+    const then = new Date(isoDate).getTime();
+    if (Number.isNaN(then)) {
+        return "";
+    }
+    const diffMinutes = Math.round((Date.now() - then) / 60000);
+    if (diffMinutes < 60) {
+        return currentLanguage === "ko" ? `${Math.max(diffMinutes, 0)}분 전` : `${Math.max(diffMinutes, 0)}m ago`;
+    }
+    const diffHours = Math.round(diffMinutes / 60);
+    if (diffHours < 24) {
+        return currentLanguage === "ko" ? `${diffHours}시간 전` : `${diffHours}h ago`;
+    }
+    const diffDays = Math.round(diffHours / 24);
+    return currentLanguage === "ko" ? `${diffDays}일 전` : `${diffDays}d ago`;
+}
+
+function renderThreads() {
+    const threadsList = document.getElementById("threadsList");
+    if (!threadsList) {
+        return;
+    }
+
+    const snapshot = window.THREADS_SNAPSHOT;
+    const threads = snapshot?.threads ?? [];
+
+    setText("threadsMeta", snapshot?.updatedAt ? `${currentLanguage === "ko" ? "스냅샷" : "Snapshot"}: ${relativeTime(snapshot.updatedAt)}` : threadsList.dataset.emptyLabel);
+
+    if (!threads.length) {
+        threadsList.innerHTML = `<p class="thread-empty">${currentLanguage === "ko" ? "아직 동기화된 스레드가 없습니다." : "No synced threads yet."}</p>`;
+        return;
+    }
+
+    threadsList.innerHTML = threads
+        .map(
+            (thread) => `
+                <article class="thread-item">
+                    <div class="thread-main">
+                        <span class="thread-title">${escapeHtml(thread.title)}</span>
+                        <p class="thread-summary">${escapeHtml(thread.summary ?? "")}</p>
+                    </div>
+                    <div class="thread-meta">
+                        <span class="status-badge ${escapeHtml(THREAD_STATUS_BADGE_CLASS[thread.status] ?? "status-todo")}">${escapeHtml(threadStatusLabel(thread.status))}</span>
+                        <span class="thread-time">${escapeHtml(relativeTime(thread.updatedAt))}</span>
+                    </div>
+                </article>
+            `
+        )
+        .join("");
+}
+
 function renderContact() {
     const contactCard = document.getElementById("contactCard");
+    if (!contactCard) {
+        return;
+    }
     const site = profile.site;
     const labels = profile.ui.contactLabels;
 
@@ -491,6 +606,7 @@ function renderPage() {
     renderFocusAreas();
     renderRoadmap();
     renderRoutines();
+    renderThreads();
     renderProjects();
     renderResearch();
     renderExperience();

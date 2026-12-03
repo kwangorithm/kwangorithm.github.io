@@ -27,8 +27,7 @@ window.PORTFOLIO_PROFILE = {
         "updatedPrefix": "Updated",
         "actions": {
           "github": "GitHub 보기",
-          "linkedin": "LinkedIn 보기",
-          "selectedWork": "핵심 프로젝트"
+          "linkedin": "LinkedIn 보기"
         },
         "details": "자세히",
         "contribution": "기여",
@@ -39,9 +38,15 @@ window.PORTFOLIO_PROFILE = {
           "github": "GitHub",
           "focus": "Focus"
         },
-        "nav": [
+        "navDashboard": [
           {
-            "href": "#dashboard",
+            "href": "career.html",
+            "label": "Career"
+          }
+        ],
+        "navCareer": [
+          {
+            "href": "index.html",
             "label": "Dashboard"
           },
           {
@@ -72,8 +77,13 @@ window.PORTFOLIO_PROFILE = {
         "sections": {
           "dashboard": {
             "kicker": "Research OS",
-            "title": "오늘의 Defense Sensor Foundation Framework 대시보드",
-            "lead": "Vision, 오늘/이번 주/이번 달 할 일, Phase별 진행률을 한 화면에서 확인합니다."
+            "title": "오늘의 할 일과 진행 중인 스레드",
+            "lead": "오늘/이번 주/이번 달 할 일, 2026 우선순위, 진행 중인 세션 상태를 한 화면에서 확인합니다."
+          },
+          "roadmap": {
+            "kicker": "Research OS",
+            "title": "Defense Sensor Foundation Framework 로드맵",
+            "lead": "2026년부터 2032년까지의 비전, Phase별 목표와 하지 않을 일을 정리합니다."
           },
           "overview": {
             "kicker": "Overview",
@@ -657,8 +667,7 @@ window.PORTFOLIO_PROFILE = {
         "updatedPrefix": "Updated",
         "actions": {
           "github": "View GitHub",
-          "linkedin": "View LinkedIn",
-          "selectedWork": "Selected Work"
+          "linkedin": "View LinkedIn"
         },
         "details": "Details",
         "contribution": "Contribution",
@@ -669,9 +678,15 @@ window.PORTFOLIO_PROFILE = {
           "github": "GitHub",
           "focus": "Focus"
         },
-        "nav": [
+        "navDashboard": [
           {
-            "href": "#dashboard",
+            "href": "career.html",
+            "label": "Career"
+          }
+        ],
+        "navCareer": [
+          {
+            "href": "index.html",
             "label": "Dashboard"
           },
           {
@@ -702,8 +717,13 @@ window.PORTFOLIO_PROFILE = {
         "sections": {
           "dashboard": {
             "kicker": "Research OS",
-            "title": "Today's Defense Sensor Foundation Framework Dashboard",
-            "lead": "Vision, today/this week/this month's tasks, and phase-by-phase progress in one screen."
+            "title": "Today's Tasks and Active Threads",
+            "lead": "Daily/weekly/monthly tasks, 2026 priorities, and the state of in-flight sessions in one screen."
+          },
+          "roadmap": {
+            "kicker": "Research OS",
+            "title": "Defense Sensor Foundation Framework Roadmap",
+            "lead": "The 2026-2032 vision, phase-by-phase goals, and what not to chase."
           },
           "overview": {
             "kicker": "Overview",

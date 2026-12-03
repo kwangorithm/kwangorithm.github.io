@@ -1,20 +1,25 @@
 # kwangorithm.github.io
 
-GitHub Pages 기반 개인 기술 포트폴리오입니다.  
-밝은 **GitHub Light** 톤의 UI로 레이다 시스템, Defense AI, Radar-EO/IR 센서 융합, 전략형 R&D 이력을 한국어와 영어 두 버전으로 보여줍니다.
+GitHub Pages 기반 개인 연구 대시보드 + 커리어 사이트입니다.
+플랫하고 미니멀한 톤의 UI로, 레이다 시스템/Defense AI/Radar-EO/IR 센서 융합/전략형 R&D 이력을 한국어와 영어 두 버전으로 보여줍니다.
 
-첫 화면은 이력서가 아니라 **Dashboard**입니다. Vision/Mission/North Star, 오늘·이번 주·이번 달 할 일 체크리스트, Phase별 진행률, 2026 우선순위와 Stop List를 한 화면에서 확인하고, 경력/프로젝트/논문은 그 아래로 이어집니다.
+페이지가 두 개로 나뉘어 있습니다.
+
+- **`index.html` (Dashboard, 기본 페이지)**: 오늘 보는 화면. Career Signal 숫자, 진행 중인 세션/작업 스레드 요약, 오늘·이번 주·이번 달 할 일 체크리스트, 2026 우선순위만 보여줍니다.
+- **`career.html` (Career)**: Vision/Mission/North Star, Phase 1~5 로드맵 진행률과 Stop List, 그리고 Overview/Projects/Research/Timeline/Publications/Contact 같은 전체 이력을 보여줍니다.
 
 ## 구조
 
 ```text
 .
 ├── index.html
+├── career.html
 ├── css/styles.css
 ├── js/main.js
 ├── data/
 │   ├── linkedin-source.json
-│   └── profile.js
+│   ├── profile.js       (자동 생성, 손으로 수정 금지)
+│   └── threads.js        (자동 생성, 스케줄 작업이 매일 갱신)
 ├── scripts/
 │   └── linkedin_to_profile.py
 └── .github/
@@ -27,7 +32,7 @@ GitHub Pages 기반 개인 기술 포트폴리오입니다.
 ## 배포
 
 1. 이 저장소를 `kwangorithm.github.io` 이름으로 GitHub에 push
-2. GitHub Pages를 `main` 브랜치 / root 로 설정
+2. GitHub Pages를 `master` 브랜치 / root 로 설정
 3. 잠시 후 `https://kwangorithm.github.io` 에서 확인
 
 정적 파일만 사용하므로 별도 빌드가 필요 없습니다.
@@ -48,7 +53,7 @@ python3 scripts/linkedin_to_profile.py
 ## 수정 포인트
 
 - 메인 문구: `data/linkedin-source.json > languages.[ko|en] > site`
-- 내비게이션/섹션 문구: `data/linkedin-source.json > languages.[ko|en] > ui`
+- 내비게이션/섹션 문구: `data/linkedin-source.json > languages.[ko|en] > ui` (`navDashboard`는 index.html용, `navCareer`는 career.html용)
 - 전문 영역: `data/linkedin-source.json > languages.[ko|en] > focusAreas`
 - 로드맵: `data/linkedin-source.json > languages.[ko|en] > roadmap`
 - 매일/매주/매월 할 일: `data/linkedin-source.json > languages.[ko|en] > routines`
@@ -66,11 +71,26 @@ python3 scripts/linkedin_to_profile.py
 - `priorities2026`: 올해 우선순위 목록. `rank`, `title`, `status`
 - `stopList`: 하지 않을 일 목록
 
-`status` 값은 `"done" | "in-progress" | "todo"` 세 가지만 사용합니다.
+`status` 값은 `"done" | "in-progress" | "todo"` 세 가지만 사용합니다. 이 로드맵 섹션(Vision/Mission/North Star, Phase 진행률, Stop List)은 `career.html`에 표시되고, `priorities2026`만 `index.html` Dashboard에 표시됩니다.
 
 `projects` / `research` / `publications` 항목에는 선택적으로 `"phase": "phase-1"` 같은 필드를 추가해 해당 Phase와 연결된 배지를 표시할 수 있습니다.
 
 이슈 작업이 진행되어 Phase나 우선순위 상태가 바뀌면, `linkedin-source.json`의 `status`/`progress` 값을 직접 갱신한 뒤 `scripts/linkedin_to_profile.py`를 다시 실행하세요. 사이트는 GitHub API를 실시간으로 호출하지 않고, 이 데이터를 기준으로만 렌더링합니다.
+
+## Active Threads (세션 스냅샷)
+
+Dashboard의 "Active Threads" 카드는 `data/threads.js`(`window.THREADS_SNAPSHOT`)를 읽어서 표시합니다. 이 파일은 손으로 수정하지 않습니다 — 매일 자동으로 실행되는 스케줄 작업이 Claude Code Remote 세션 목록(`list_sessions`)을 조회해서, archive되지 않은 세션들의 제목/상태(`status_bucket`)/마지막 요약(`post_turn_summary`)을 모아 다시 씁니다.
+
+```json
+{
+  "updatedAt": "2026-12-03T22:00:00Z",
+  "threads": [
+    { "title": "CVMM", "status": "blocked", "summary": "...", "updatedAt": "...", "sessionId": "session_..." }
+  ]
+}
+```
+
+`status`는 `blocked | review_ready | working | idle | completed | failed` 중 하나입니다. 이 파일이 비어 있거나 없으면 Dashboard는 "아직 동기화된 스레드가 없습니다"를 보여줍니다.
 
 ## Daily / Weekly / Monthly 체크리스트
 

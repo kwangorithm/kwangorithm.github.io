@@ -85,7 +85,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
 @media(max-width:600px){.chain{grid-template-columns:minmax(0,1fr)}.chain li+li{padding-left:0}.chain li+li::before{display:none}}
 @media(max-width:820px){.head,.cols,.proj{grid-template-columns:minmax(0,1fr)}.agenda{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fig{height:700px}table{font-size:14px}td.y{width:6em}}
-@media print{:root{color-scheme:light}.band{padding:14px 0!important}header.band{padding-top:0!important}.wrap{max-width:none}tr,.proj>div,.agenda>div,ol.pubs li,.chain li,.figs div{break-inside:avoid}h2,h3{break-after:avoid}.fig{break-inside:avoid}#lb{display:none!important}.tint,.rq{background:#f5f6f8!important}a{text-decoration:none}}
+@media print{:root{color-scheme:light}.band{padding:14px 0!important}header.band{padding-top:0!important}.wrap{max-width:none}tr,.proj>div,.agenda>div,ol.pubs li,.chain li,.figs div{break-inside:avoid}h2,h3{break-after:avoid}.fig{break-inside:avoid}#lb{display:none!important}.pb{break-before:page}.keep{break-inside:avoid}.tint,.rq{background:#f5f6f8!important}a{text-decoration:none}}
 </style>
 </head>
 <body>
@@ -129,7 +129,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
   <div class="key"><span><i style="background:var(--car)"></i>논문</span><span><i style="background:var(--pru)"></i>체계 개발·직무</span><span><i style="background:var(--gold)"></i>수상</span><span><i style="background:var(--teal)"></i>해외 협력</span></div>
 </div></section>
 
-<div class="band tint"><div class="wrap">
+<div class="band pb tint"><div class="wrap">
   <section>
     <h2>연구 실적</h2>
     <p class="sub">밑줄은 본인. 전체 목록은 Google Scholar 참조.</p>
@@ -162,7 +162,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
   </section>
 </div></div>
 
-<div class="band"><div class="wrap cols">
+<div class="band pb"><div class="wrap cols">
   <div>
     <section>
       <h2>학력</h2>
@@ -202,14 +202,14 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
   </section>
 </div></div>
 
-<div class="band"><div class="wrap">
+<div class="band pb"><div class="wrap">
   <h2>강의</h2>
   <table class="intl"><tbody>
     <tr><td class="y">2026.06</td><td><b>안양대학교 일반대학원</b> 환경공학과 미세먼지관리전공 · 특강 강사<br>「미세먼지 연구자를 위한 AI 기반 논문작성 도구 실전 부트캠프」 (5세션 × 2시간, 온라인)<br><small style="color:var(--mute)">Git·GitHub 협업, Claude Code·OpenAI Codex, Overleaf·참고문헌 관리, 연구 방법론(검색식·스크리닝·Research Gap)과 논문 초안 최종 과제 · 강의자료 <a href="https://kwangorithm.github.io/finddust/">kwangorithm.github.io/finddust</a></small></td></tr>
   </tbody></table>
 </div></div>
 
-<div class="band"><div class="wrap">
+<div class="band keep"><div class="wrap">
   <h2>해외 협력</h2>
   <p class="sub">체계 개발 단계마다 해외 기관과 직접 기술 협의·공동 설계·시험을 수행했습니다.</p>
   <table class="intl"><tbody>
@@ -224,7 +224,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
   </tbody></table>
 </div></div>
 
-<div class="band tint"><div class="wrap">
+<div class="band keep tint"><div class="wrap">
   <h2>주요 연구개발</h2>
   <p class="sub">체계명과 본인 역할 수준까지 공개합니다.</p>
   <div class="proj">
@@ -237,7 +237,7 @@ footer{font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
   </div>
 </div></div>
 
-<div class="band"><div class="wrap">
+<div class="band keep"><div class="wrap">
   <h2>연구 계획</h2>
   <p class="sub">Defense Sensor Foundation Framework: 국방 센서 데이터를 위한 공통 표현 학습과 불확실성 인지 융합</p>
   <div class="agenda">
